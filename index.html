@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confident Hub | Global Communication Mastery & Career Training</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e3a8a', // Deep Blue - Professionalism
+                        'accent-amber': '#facc15', // Bright Amber/Yellow - Energy and Attention
+                        'text-dark': '#1f2937',
+                        'whatsapp-green': '#25d366',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom CSS for refined aesthetics */
+        .shadow-custom {
+            box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.1), 0 4px 6px -2px rgba(30, 58, 138, 0.05);
+        }
+        .hero-bg {
+            background-color: #f8fafc; /* Light off-white */
+            /* Background pattern for visual texture */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e0f2f1' fill-opacity='0.4'%3E%3Cpath d='M36 34.577L18.73 44.5l17.27-9.923zm0-9.154L18.73 35.346l17.27-9.923zm0 18.308L18.73 53.654l17.27-9.923zM24 19.308L6.73 29.231l17.27-9.923z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-sans text-text-dark antialiased">
+
+    <!-- Message Box (Modal for Form Submission Success) -->
+    <div id="message-box" class="fixed inset-0 bg-gray-900 bg-opacity-75 hidden flex items-center justify-center p-4 z-50">
+        <div class="bg-white p-6 rounded-xl shadow-2xl max-w-sm w-full transform transition-all duration-300 scale-100">
+            <h3 id="message-title" class="text-xl font-bold text-primary-blue mb-2"></h3>
+            <p id="message-content" class="text-gray-600 mb-4"></p>
+            <button onclick="closeMessageBox()" class="w-full bg-accent-amber hover:bg-yellow-500 text-primary-blue font-semibold py-2 px-4 rounded-lg transition duration-150">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-extrabold text-primary-blue">
+                Confident <span class="text-accent-amber">Hub</span>
+            </div>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 text-lg font-medium">
+                <a href="#courses" class="text-text-dark hover:text-primary-blue transition duration-150">Programmes</a>
+                <a href="#why-us" class="text-text-dark hover:text-primary-blue transition duration-150">Methodology</a>
+                <a href="#enroll" class="text-text-dark hover:text-primary-blue transition duration-150">Register</a>
+                <a href="#contact" class="text-text-dark hover:text-primary-blue transition duration-150">Contact</a>
+            </nav>
+            <!-- CTA Button -->
+            <!-- Updated WhatsApp link -->
+            <a href="https://wa.me/447587727405" target="_blank" class="hidden md:flex items-center bg-whatsapp-green hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-full shadow-lg transition duration-150">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.76.46 3.44 1.35 4.9.04.08.06.18.06.27l-.61 2.21c-.08.28.01.58.24.78.2.16.45.24.71.24.08 0 .15-.01.23-.04l2.4-.95c.1.01.21.01.31.01 1.47.4 3.06.6 4.7.6 5.46 0 9.9-4.44 9.9-9.9s-4.44-9.9-9.9-9.9zm4.7 13.93c-.15.4-.4.8-.75 1.13-.1.08-.2.13-.3.17-.1.04-.21.05-.31.05-.12 0-.24-.03-.35-.09-.2-.1-.4-.25-.6-.45l-.75-.95c-.15-.2-.3-.45-.4-.7-.04-.1-.06-.2-.06-.3s.02-.2.06-.3c.03-.1.09-.2.16-.3l.3-.4c.1-.15.2-.3.3-.45.1-.15.2-.25.3-.3.1-.05.2-.07.3-.07s.2.02.3.07c.1.05.2.15.3.3.1.2.2.4.3.7.1.3.1.6.05.8l-.15.2c-.1.1-.15.2-.15.3s.05.2.1.3c.1.15.25.3.45.5.2.15.4.3.6.45.2.15.4.3.6.45.2.2.4.35.6.45.2.1.4.15.7.15s.5-.05.7-.1c.2-.05.4-.15.6-.3.15-.1.25-.2.3-.3.1-.1.2-.2.3-.3s.2-.4.3-.6c.1-.2.2-.4.25-.6.05-.2.05-.5 0-.7-.05-.2-.1-.4-.2-.55l-.4-.6c-.1-.15-.2-.3-.3-.45-.15-.25-.35-.45-.55-.65-.1-.1-.2-.2-.3-.3-.15-.1-.3-.2-.45-.3-.15-.1-.3-.15-.45-.2-.15-.05-.3-.05-.45-.05s-.3.05-.45.1c-.15.1-.3.2-.45.3-.15.1-.3.2-.45.35s-.25.3-.3.45c-.05.15-.05.3-.05.45s0 .3.05.45c.05.15.1.3.15.45.05.15.1.3.15.45.1.15.15.3.2.45.05.15.05.3.05.45s0 .3-.05.45c-.05.15-.1.3-.15.45z"/></svg>
+                WhatsApp
+            </a>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden p-2 text-primary-blue focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <nav id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-md">
+            <a href="#courses" class="block py-3 px-4 text-center text-text-dark hover:bg-gray-50">Programmes</a>
+            <a href="#why-us" class="block py-3 px-4 text-center text-text-dark hover:bg-gray-50">Methodology</a>
+            <a href="#enroll" class="block py-3 px-4 text-center text-text-dark hover:bg-gray-50">Register</a>
+            <a href="#contact" class="block py-3 px-4 text-center text-text-dark hover:bg-gray-50">Contact</a>
+            <!-- Updated WhatsApp link -->
+            <a href="https://wa.me/447587727405" target="_blank" class="flex items-center justify-center py-3 px-4 text-center bg-whatsapp-green text-white font-bold">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.76.46 3.44 1.35 4.9.04.08.06.18.06.27l-.61 2.21c-.08.28.01.58.24.78.2.16.45.24.71.24.08 0 .15-.01.23-.04l2.4-.95c.1.01.21.01.31.01 1.47.4 3.06.6 4.7.6 5.46 0 9.9-4.44 9.9-9.9s-4.44-9.9-9.9-9.9zm4.7 13.93c-.15.4-.4.8-.75 1.13-.1.08-.2.13-.3.17-.1.04-.21.05-.31.05-.12 0-.24-.03-.35-.09-.2-.1-.4-.25-.6-.45l-.75-.95c-.15-.2-.3-.45-.4-.7-.04-.1-.06-.2-.06-.3s.02-.2.06-.3c.03-.1.09-.2.16-.3l.3-.4c.1-.15.2-.3.3-.45.1-.15.2-.25.3-.3.1-.05.2-.07.3-.07s.2.02.3.07c.1.05.2.15.3.3.1.2.2.4.3.7.1.3.1.6.05.8l-.15.2c-.1.1-.15.2-.15.3s.05.2.1.3c.1.15.25.3.45.5.2.15.4.3.6.45.2.15.4.3.6.45.2.2.4.35.6.45.2.1.4.15.7.15s.5-.05.7-.1c.2-.05.4-.15.6-.3.15-.1.25-.2.3-.3.1-.1.2-.2.3-.3s.2-.4.3-.6c.1-.2.2-.4.25-.6.05-.2.05-.5 0-.7-.05-.2-.1-.4-.2-.55l-.4-.6c-.1-.15-.2-.3-.3-.45-.15-.25-.35-.45-.55-.65-.1-.1-.2-.2-.3-.3-.15-.1-.3-.2-.45-.3-.15-.1-.3-.15-.45-.2-.15-.05-.3-.05-.45-.05s-.3.05-.45.1c-.15.1-.3.2-.45.3-.15.1-.3.2-.45.35s-.25.3-.3.45c-.05.15-.05.3-.05.45s0 .3.05.45c.05.15.1.3.15.45.05.15.1.3.15.45.1.15.15.3.2.45.05.15.05.3.05.45s0 .3-.05.45c-.05.15-.1.3-.15.45z"/></svg>
+                Contact via WhatsApp
+            </a>
+        </nav>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="hero-bg py-16 sm:py-24 border-b-4 border-accent-amber">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-primary-blue leading-tight mb-4">
+                Master Global Communication and Soft Skills
+            </h1>
+            <p class="text-xl sm:text-2xl text-gray-700 max-w-4xl mx-auto mb-8">
+                The certified online platform specializing in **Global Communication Mastery (Accent & Public Speaking)**, **International Language Assessment (IELTS)**, and Advanced Career Strategy. We drive measurable academic and vocational success **worldwide**.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#courses" class="inline-block bg-accent-amber hover:bg-yellow-500 text-primary-blue font-extrabold text-lg py-4 px-10 rounded-full shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                    View Our Programmes
+                </a>
+                <!-- Updated WhatsApp link -->
+                <a href="https://wa.me/447587727405" target="_blank" class="inline-flex items-center justify-center bg-whatsapp-green hover:bg-green-600 text-white font-extrabold text-lg py-4 px-10 rounded-full shadow-lg transform hover:scale-105 transition duration-300 ease-in-out">
+                    <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.76.46 3.44 1.35 4.9.04.08.06.18.06.27l-.61 2.21c-.08.28.01.58.24.78.2.16.45.24.71.24.08 0 .15-.01.23-.04l2.4-.95c.1.01.21.01.31.01 1.47.4 3.06.6 4.7.6 5.46 0 9.9-4.44 9.9-9.9s-4.44-9.9-9.9-9.9zm4.7 13.93c-.15.4-.4.8-.75 1.13-.1.08-.2.13-.3.17-.1.04-.21.05-.31.05-.12 0-.24-.03-.35-.09-.2-.1-.4-.25-.6-.45l-.75-.95c-.15-.2-.3-.45-.4-.7-.04-.1-.06-.2-.06-.3s.02-.2.06-.3c.03-.1.09-.2.16-.3l.3-.4c.1-.15.2-.3.3-.45.1-.15.2-.25.3-.3.1-.05.2-.07.3-.07s.2.02.3.07c.1.05.2.15.3.3.1.2.2.4.3.7.1.3.1.6.05.8l-.15.2c-.1.1-.15.2-.15.3s.05.2.1.3c.1.15.25.3.45.5.2.15.4.3.6.45.2.15.4.3.6.45.2.2.4.35.6.45.2.1.4.15.7.15s.5-.05.7-.1c.2-.05.4-.15.6-.3.15-.1.25-.2.3-.3.1-.1.2-.2.3-.3s.2-.4.3-.6c.1-.2.2-.4.25-.6.05-.2.05-.5 0-.7-.05-.2-.1-.4-.2-.55l-.4-.6c-.1-.15-.2-.3-.3-.45-.15-.25-.35-.45-.55-.65-.1-.1-.2-.2-.3-.3-.15-.1-.3-.2-.45-.3-.15-.1-.3-.15-.45-.2-.15-.05-.3-.05-.45-.05s-.3.05-.45.1c-.15.1-.3.2-.45.3-.15.1-.3.2-.45.35s-.25.3-.3.45c-.05.15-.05.3-.05.45s0 .3.05.45c.05.15.1.3.15.45.05.15.1.3.15.45.1.15.15.3.2.45.05.15.05.3.05.45s0 .3-.05.45c-.05.15-.1.3-.15.45z"/></svg>
+                    Connect with an Advisor
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Core Services Section (Now "Programmes") -->
+    <section id="courses" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-primary-blue mb-12">Certified Training Programmes for Global Mobility</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Card 1: Global Accent & IELTS Achievement (Language, Accent, Pronunciation) -->
+                <div class="bg-primary-blue text-white p-6 rounded-xl shadow-custom hover:shadow-xl transition duration-300">
+                    <div class="text-accent-amber text-3xl mb-3">🗣️</div>
+                    <h3 class="text-xl font-bold mb-2">Global Accent & IELTS Achievement</h3>
+                    <ul class="text-sm space-y-1 list-none pl-0">
+                        <li>**Accent Modification** for Global English (RP/GA Focus)</li>
+                        <li>**Phonetics & Pronunciation** for Utmost Clarity</li>
+                        <li>Targeted IELTS Band Achievement (7.0+ methodology)</li>
+                        <li>Advanced Grammatical Structures for Academic Writing</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Strategic Public Speaking & Soft Skill Development (Public Speaking, Soft Skills) -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-custom border-t-4 border-accent-amber hover:shadow-xl transition duration-300">
+                    <div class="text-primary-blue text-3xl mb-3">🎙️</div>
+                    <h3 class="text-xl font-bold mb-2 text-primary-blue">Strategic Public Speaking & Soft Skill Development</h3>
+                    <ul class="text-sm text-gray-700 space-y-1 list-none pl-0">
+                        <li>**Executive Public Speaking** and High-Stakes Presentation Training</li>
+                        <li>**Cross-Cultural Communication** and Negotiation Skills</li>
+                        <li>Emotional Intelligence and Conflict Resolution</li>
+                        <li>Professional Confidence and Executive Presence Building</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Academic & Application Writing (SOP focus) -->
+                <div class="bg-primary-blue text-white p-6 rounded-xl shadow-custom hover:shadow-xl transition duration-300">
+                    <div class="text-accent-amber text-3xl mb-3">📝</div>
+                    <h3 class="text-xl font-bold mb-2">Advanced Statement & Application Writing</h3>
+                    <ul class="text-sm space-y-1 list-none pl-0">
+                        <li>**Winning Statement of Purpose (SOP)** Structuring and Critique</li>
+                        <li>Research Proposal and Abstract Development</li>
+                        <li>High-Impact Cover Letter and Motivation Letter Drafting</li>
+                        <li>Academic Integrity and Citation Training (Harvard, APA, MLA)</li>
+                    </ul>
+                </div>
+
+                <!-- Card 4: Specialized Training -->
+                <div class="bg-gray-50 p-6 rounded-xl shadow-custom border-t-4 border-accent-amber hover:shadow-xl transition duration-300">
+                    <div class="text-primary-blue text-3xl mb-3">🚀</div>
+                    <h3 class="text-xl font-bold mb-2 text-primary-blue">Global Career Readiness Programme</h3>
+                    <ul class="text-sm text-gray-700 space-y-1 list-none pl-0">
+                        <li>**Strategic Interview Performance** (STAR & Behavioral Frameworks)</li>
+                        <li>CV/Resume Optimisation for International Job Markets</li>
+                        <li>Structured Training on Essential Professional Software</li>
+                        <li>Advanced Digital Professional Networking Strategies</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Why Choose Us Section (Now "Methodology") -->
+    <section id="why-us" class="py-16 sm:py-20 bg-primary-blue text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center mb-12">Our Pedagogical Methodology: Global Reach and Flexible Modality</h2>
+            <p class="text-center text-lg text-gray-200 max-w-4xl mx-auto mb-10">
+                Our approach is rooted in contemporary educational research, focused on maximizing retention, application, and measurable student outcomes in international contexts, delivered with unparalleled flexibility.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                
+                <div class="p-6 rounded-xl border border-white/30 hover:bg-white/10 transition duration-300">
+                    <div class="text-4xl text-accent-amber mb-3">🌐</div>
+                    <h3 class="text-xl font-semibold mb-2">Global Reach & Flexible Modality</h3>
+                    <p class="text-gray-200">Our online delivery is designed for students **all over the world**, offering both intensive **1-to-1 personalised tutoring** and **dynamic group sessions**.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border border-white/30 hover:bg-white/10 transition duration-300">
+                    <div class="text-4xl text-accent-amber mb-3">📈</div>
+                    <h3 class="text-xl font-semibold mb-2">Diagnostic & Adaptive Learning</h3>
+                    <p class="text-gray-200">We utilize initial diagnostic assessments to create fully adaptive learning paths, ensuring efficient progress and targeted remediation based on your specific needs.</p>
+                </div>
+
+                <div class="p-6 rounded-xl border border-white/30 hover:bg-white/10 transition duration-300">
+                    <div class="text-4xl text-accent-amber mb-3">👩‍🏫</div>
+                    <h3 class="text-xl font-semibold mb-2">Certified Expert Tutors</h3>
+                    <p class="text-gray-200">Our team comprises certified tutors with extensive experience in international curriculum delivery, high-stakes examination prep, and advanced soft skill coaching.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Contact Form / Enrollment Section -->
+    <section id="enroll" class="py-16 sm:py-20 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-primary-blue mb-4">Register for a Programme or Consultation</h2>
+            <p class="text-center text-lg text-gray-600 mb-8">
+                Take the first step toward achieving your academic or professional benchmarks. Our advisors are ready to discuss your requirements.
+            </p>
+
+            <form id="contact-form" class="bg-white p-8 rounded-xl shadow-custom border border-gray-100 space-y-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-text-dark mb-1">Full Name</label>
+                    <input type="text" id="name" name="name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue">
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-text-dark mb-1">Email Address</label>
+                    <input type="email" id="email" name="email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue">
+                </div>
+                <div>
+                    <label for="interest" class="block text-sm font-medium text-text-dark mb-1">I am interested in...</label>
+                    <select id="interest" name="interest" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue">
+                        <option value="">Select a Programme Focus Area</option>
+                        <option value="public_speaking">Strategic Public Speaking & Presentation Skills</option>
+                        <option value="accent">Global Accent Modification & Pronunciation</option>
+                        <option value="ielts">Academic English & IELTS Preparation</option>
+                        <option value="soft_skills">Soft Skill Development (Communication & Confidence)</option>
+                        <option value="writing">Advanced Statement & Application Writing (SOP)</option>
+                        <option value="career">Global Career Readiness & Interview Training</option>
+                        <option value="other">General Consultation/Enquiry</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="message" class="block text-sm font-medium text-text-dark mb-1">Your Specific Requirement (e.g., "1-to-1 sessions", "Group sessions", "IELTS Band 7.5 target")</label>
+                    <textarea id="message" name="message" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-accent-amber hover:bg-yellow-500 text-primary-blue font-extrabold text-lg py-3 rounded-full shadow-lg transform hover:scale-[1.01] transition duration-300">
+                    Request Programme Information
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 5. Footer with Contact Details -->
+    <footer id="contact" class="bg-primary-blue text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+            <!-- Footer Block 1: Quick Links -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-accent-amber">Quick Access</h4>
+                <ul class="space-y-2">
+                    <li><a href="#courses" class="hover:text-gray-300 transition duration-150">Our Programmes</a></li>
+                    <li><a href="#why-us" class="hover:text-gray-300 transition duration-150">Pedagogical Methodology</a></li>
+                    <li><a href="#" class="hover:text-gray-300 transition duration-150">Tutor Profiles</a></li> 
+                    <li><a href="#enroll" class="hover:text-gray-300 transition duration-150">Registration</a></li>
+                </ul>
+            </div>
+
+            <!-- Footer Block 2: Contact Information (Your Details) -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-accent-amber">Contact Administration</h4>
+                <div class="space-y-3">
+                    <p>
+                        <span class="font-semibold">Email (Global Enquiries):</span> 
+                        <!-- CORRECTED Email Address -->
+                        <a href="mailto:paddeepuk@gmail.com" class="hover:underline">paddeepuk@gmail.com</a>
+                    </p>
+                    <p>
+                        <span class="font-semibold">Phone (UK):</span> 
+                        <!-- Phone Number from previous step -->
+                        <a href="tel:07587727405" class="hover:underline">07587 727405</a> 
+                    </p>
+                    <!-- Updated WhatsApp link -->
+                    <a href="https://wa.me/447587727405" target="_blank" class="inline-flex items-center text-whatsapp-green hover:text-green-400 font-semibold transition duration-150">
+                        <!-- WhatsApp Icon SVG -->
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.76.46 3.44 1.35 4.9.04.08.06.18.06.27l-.61 2.21c-.08.28.01.58.24.78.2.16.45.24.71.24.08 0 .15-.01.23-.04l2.4-.95c.1.01.21.01.31.01 1.47.4 3.06.6 4.7.6 5.46 0 9.9-4.44 9.9-9.9s-4.44-9.9-9.9-9.9zm4.7 13.93c-.15.4-.4.8-.75 1.13-.1.08-.2.13-.3.17-.1.04-.21.05-.31.05-.12 0-.24-.03-.35-.09-.2-.1-.4-.25-.6-.45l-.75-.95c-.15-.2-.3-.45-.4-.7-.04-.1-.06-.2-.06-.3s.02-.2.06-.3c.03-.1.09-.2.16-.3l.3-.4c.1-.15.2-.3.3-.45.1-.15.2-.25.3-.3.1-.05.2-.07.3-.07s.2.02.3.07c.1.05.2.15.3.3.1.2.2.4.3.7.1.3.1.6.05.8l-.15.2c-.1.1-.15.2-.15.3s.05.2.1.3c.1.15.25.3.45.5.2.15.4.3.6.45.2.15.4.3.6.45.2.2.4.35.6.45.2.1.4.15.7.15s.5-.05.7-.1c.2-.05.4-.15.6-.3.15-.1.25-.2.3-.3.1-.1.2-.2.3-.3s.2-.4.3-.6c.1-.2.2-.4.25-.6.05-.2.05-.5 0-.7-.05-.2-.1-.4-.2-.55l-.4-.6c-.1-.15-.2-.3-.3-.45-.15-.25-.35-.45-.55-.65-.1-.1-.2-.2-.3-.3-.15-.1-.3-.2-.45-.3-.15-.1-.3-.15-.45-.2-.15-.05-.3-.05-.45-.05s-.3.05-.45.1c-.15.1-.3.2-.45.3-.15.1-.3.2-.45.35s-.25.3-.3.45c-.05.15-.05.3-.05.45s0 .3.05.45c.05.15.1.3.15.45.05.15.1.3.15.45.1.15.15.3.2.45.05.15.05.3.05.45s0 .3-.05.45c-.05.15-.1.3-.15.45z"/></svg>
+                        Direct WhatsApp Communication
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer Block 3: Mission Statement -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-accent-amber">Institutional Mandate</h4>
+                <p class="text-gray-300">
+                    To deliver academically rigorous and professionally relevant training, establishing a foundation for our students to confidently meet the requirements of any international university or workplace.
+                </p>
+            </div>
+        </div>
+        
+        <div class="mt-8 pt-6 border-t border-white/20 text-center text-sm text-gray-400">
+            &copy; <span id="current-year"></span> Confident Hub. All rights reserved. | Adhering to International Education Standards.
+        </div>
+    </footer>
+
+    <script>
+        // --- JavaScript Functionality ---
+
+        // 1. Message Box (Custom Alert/Confirm Replacement)
+        function showMessageBox(title, content) {
+            document.getElementById('message-title').textContent = title;
+            document.getElementById('message-content').textContent = content;
+            document.getElementById('message-box').classList.remove('hidden');
+        }
+
+        function closeMessageBox() {
+            document.getElementById('message-box').classList.add('hidden');
+        }
+
+        // 2. Form Submission Handler
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            // In a real application, you would send this data to a server (e.g., via fetch)
+            // Since this is a static demonstration, we just show a success message.
+            const name = document.getElementById('name').value;
+            const interest = document.getElementById('interest').options[document.getElementById('interest').selectedIndex].text;
+
+            // Display success message
+            showMessageBox(
+                "Programme Consultation Requested",
+                `Thank you, ${name}. Your request regarding "${interest}" has been logged. An academic advisor will contact you within 24 hours.`
+            );
+
+            // Optionally clear the form
+            this.reset();
+        });
+
+        // 3. Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // 4. Set Current Year in Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 5. Smooth Scroll for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Close mobile menu if open
+                if (!document.getElementById('mobile-menu').classList.contains('hidden')) {
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
